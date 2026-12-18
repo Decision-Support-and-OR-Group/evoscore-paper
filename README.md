@@ -42,6 +42,24 @@ class that already has a selected program in the output directory is skipped.
 The instance pools depend only on `--seed`, so `--seed 42` gives the same
 evolution, validation and test instances as in the paper.
 
+### Quick check
+
+A small run on one class takes under a minute and costs a fraction of a cent:
+
+```bash
+.venv/bin/python scripts/run_benchmark_funsearch.py \
+    --models google/gemini-2.5-flash-lite \
+    --categories square_small_low_ar_var_low_area_var_n10 \
+    --max-steps 14 --num-islands 4 \
+    --n-episodes 20 --evolution-instances 20 --validation-instances 10 \
+    --seed 42 --output-dir results/quick_check
+```
+
+The islands are reset after every `max-steps / 2` registered programs, and the
+seeds count as registered programs. `--max-steps` must therefore be at least
+twice `--num-islands`; a smaller value stops the search with an error during
+seeding.
+
 ### Synthetic study, 72 classes (EvoScore and baselines)
 
 ```bash
