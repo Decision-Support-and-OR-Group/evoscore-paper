@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evoscore"
+version = "0.1.0"
+description = "EvoScore: LLM-guided evolutionary program search for online 2D strip-packing heuristics"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "scipy>=1.10",
+    "tqdm>=4.65",
+    "tabulate>=0.9",
+    "pandas>=2.0",
+    "rectpack @ git+https://github.com/KolodziejczykWaldemar/rectpack-online.git",
+    "python-dotenv>=1.0",
+    "requests>=2.31",
+    "absl-py>=1.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-timeout>=2.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,12 @@
+This repository contains third-party code:
+
+1. src/strip_packing/funsearch/_vendor/
+   FunSearch, Copyright 2023 DeepMind Technologies Limited, licensed under the
+   Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+   The files keep their original licence headers; they were adapted to this
+   package (import paths and hooks for the search described in the paper).
+
+2. The rectpack library (dependency, installed from
+   https://github.com/KolodziejczykWaldemar/rectpack-online, a fork of
+   https://github.com/secnot/rectpack), licensed under the Apache License,
+   Version 2.0. It is not redistributed here.
